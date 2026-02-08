@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Summary</title>
+    <script>
+        function loadValues() {
+            document.getElementById("amtDisplay").innerText = localStorage.getItem("amt") || "0";
+            document.getElementById("amt2Display").innerText = localStorage.getItem("amt2") || "0";
+            document.getElementById("amt3Display").innerText = localStorage.getItem("amt3") || "0";
+            document.getElementById("amt4Display").innerText = localStorage.getItem("amt4") || "0";
+            document.getElementById("amt5Display").innerText = localStorage.getItem("amt5") || "0";
+            document.getElementById("amt6Display").innerText = localStorage.getItem("amt6") || "0";
+            document.getElementById("amt7Display").innerText = localStorage.getItem("amt7") || "0";
+         
+        }
+
+        function saveData() {
+            const data = {
+                amt: localStorage.getItem("amt") || "0",
+                amt2: localStorage.getItem("amt2") || "0",
+                amt3: localStorage.getItem("amt3") || "0",
+                amt4: localStorage.getItem("amt4") || "0",
+                amt5: localStorage.getItem("amt5") || "0",
+                amt6: localStorage.getItem("amt6") || "0",
+                amt7: localStorage.getItem("amt7") || "0"
+            
+            };
+
+            fetch('store_data.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.text())
+            .then(result => {
+                alert(result); 
+            })
+            .catch(error => {
+                console.error("Error:", error);
+            });
+        }
+    </script>
+</head>
+<body onload="loadValues()">
+    <center>
+        <h1>Order Summary</h1>
+        <p>Amount for Pearl Millet: <span id="amtDisplay"></span></p>
+        <p>Amount for Finger Millet: <span id="amt2Display"></span></p>
+        <p>Amount for Foxtail Millet: <span id="amt3Display"></span></p>
+        <p>Amount for Barnyard Millet: <span id="amt4Display"></span></p>
+        <p>Amount for Little Millet: <span id="amt5Display"></span></p>
+        <p>Amount for Kodo Millet: <span id="amt6Display"></span></p>
+        <p>Amount for Proso Millet: <span id="amt7Display"></span></p>
+        <p><marquee direction rightleft><font face="time new roman" size="20" color="ffooff">Only Card To Be Pay</marquee></p>         
+        <a href="customer_form.html"><button onclick="saveData()"style="width: 150px; height: 40px;">Go To Pay</button></a>
+    </center>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<html>
+<head>
+<title>about</title>
+<script language="javascript">
+function calculateAmounts() {
+    const form = document.forms["f1"];
+
+    
+    const amt1 = (parseFloat(form.np.value) || 0) * (parseInt(form.ra.value) || 0);
+    const amt2 = (parseFloat(form.np2.value) || 0) * (parseInt(form.ra2.value) || 0);
+    const amt3 = (parseFloat(form.np3.value) || 0) * (parseInt(form.ra3.value) || 0);
+    const amt4 = (parseFloat(form.np4.value) || 0) * (parseInt(form.ra4.value) || 0);
+    const amt5 = (parseFloat(form.np5.value) || 0) * (parseInt(form.ra5.value) || 0);
+    const amt6 = (parseFloat(form.np6.value) || 0) * (parseInt(form.ra6.value) || 0);
+    const amt7 = (parseFloat(form.np7.value) || 0) * (parseInt(form.ra7.value) || 0);
+
+   
+    form.amt.value = amt1.toFixed(2);
+    form.amt2.value = amt2.toFixed(2);
+    form.amt3.value = amt3.toFixed(2);
+    form.amt4.value = amt4.toFixed(2);
+    form.amt5.value = amt5.toFixed(2);
+    form.amt6.value = amt6.toFixed(2);
+    form.amt7.value = amt7.toFixed(2);
+
+    
+    const total = amt1 + amt2 + amt3 + amt4 + amt5 + amt6 + amt7;
+
+    form.totalAmt.value = total.toFixed(2);
+
+    localStorage.setItem("amt", amt1.toFixed(2));
+    localStorage.setItem("amt2", amt2.toFixed(2));
+    localStorage.setItem("amt3", amt3.toFixed(2));
+    localStorage.setItem("amt4", amt4.toFixed(2));
+    localStorage.setItem("amt5", amt5.toFixed(2));
+    localStorage.setItem("amt6", amt6.toFixed(2));
+    localStorage.setItem("amt7", amt7.toFixed(2));
+    localStorage.setItem("totalAmt", total.toFixed(2));
+}
+</script></head>
+<body bgcolor=white>
+
+<form name="f1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+p {color:red;}
+* {box-sizing: border-box;}
+body {font-family: Verdana, sans-serif;}
+.mySlides {display: none;}
+img {vertical-align: middle;}
+
+/* Slideshow container */
+.slideshow-container {
+  max-width: 1000px;
+  position: relative;
+  margin: auto;
+}
+
+/* Caption text */
+.text {
+  color: #f2f2f2;
+  font-size: 15px;
+  padding: 8px 12px;
+  position: absolute;
+  bottom: 8px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Number text (1/3 etc) */
+.numbertext {
+  color: #f2f2f2;
+  font-size: 12px;
+  padding: 8px 12px;
+  position: absolute;
+  top: 0;
+}
+
+/* The dots/bullets/indicators */
+.dot {
+  height: 15px;
+  width: 15px;
+  margin: 0 2px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.6s ease;
+}
+
+.active {
+  background-color: #717171;
+}
+
+/* Fading animation */
+.fade {
+  animation-name: fade;
+  animation-duration: 1.5s;
+}
+
+@keyframes fade {
+  from {opacity: .4} 
+  to {opacity: 1}
+}
+
+/* On smaller screens, decrease text size */
+@media only screen and (max-width: 300px) {
+  .text {font-size: 11px}
+}
+</style>
+
+
+<div class="slideshow-container">
+
+<div class="mySlides fade">
+  <div class="numbertext">1 / 3</div>
+  <img src="all.jpg" style="width:100%">
+  <div class="text"></div>
+</div>
+
+<div class="mySlides fade">
+  <div class="numbertext">2 / 3</div>
+  <img src="all2.jpg" style="width:100%">
+  <div class="text"></div>
+</div>
+
+<div class="mySlides fade">
+  <div class="numbertext">3 / 3</div>
+  <img src="all3.jpg" style="width:100%">
+  <div class="text"></div>
+</div>
+
+</div>
+<br>
+
+<div style="text-align:center">
+  <span class="dot"></span> 
+  <span class="dot"></span> 
+  <span class="dot"></span> 
+</div>
+
+<script>
+let slideIndex = 0;
+showSlides();
+
+function showSlides() {
+  let i;
+  let slides = document.getElementsByClassName("mySlides");
+  let dots = document.getElementsByClassName("dot");
+  for (i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";  
+  }
+  slideIndex++;
+  if (slideIndex > slides.length) {slideIndex = 1}    
+  for (i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+  slides[slideIndex-1].style.display = "block";  
+  dots[slideIndex-1].className += " active";
+  setTimeout(showSlides, 2000); // Change image every 2 seconds
+}
+</script>
+
+<h1><fontface="imprint mt shadow" size="6">
+<center>
+<h2>ORDER</h2>
+<table border=1>
+<tr>
+<th><div style="background-color: red">Photo</th></div>
+<th><div style="background-color: red">Name</th></div>
+<th><div style="background-color: red">Weight</th></div>
+<th><div style="background-color: red">MRP</th></div>
+<th><div style="background-color: red">Discount Price</th></div>
+<th><div style="background-color: red">Fill The Kg</th></div>
+<th><div style="background-color: red">Total</div></th>
+</tr>
+
+<tr>
+<td><img src="1.jpg" width="200" height="200"></td>
+<td>Pearl Millet (Bajra)</td>
+<td>1Kg</td>
+<td><del><p>1000</p></del></td>
+<td><input type=text name=np value=800></td>
+<td><select name=ra style="width: 100px; height: 40px;">
+<option value=0>0kg
+<option value=1>1kg
+<option value=2>2kg
+<option value=3>3kg</select>
+</td>
+<td><input type=text id="amt"></td>
+
+
+<tr>
+<td><img src="2.jpg" width="200" height="200"></td>
+<td>Finger Millet (Ragi)</td>
+<td>1Kg</td>
+<td><del><p>1200</del></td>
+<td><input type=text name=np2 value=1000></td>
+<td><select name=ra2 style="width: 100px; height: 40px;">
+<option value=0>0kg
+<option value=1>1kg
+<option value=2>2kg
+<option value=3>3kg</select>
+</td>
+<td><input type=text id="amt2"></td>
+</tr>
+
+<tr>
+<td><img src="3.jpg" width="200" height="200"></td>
+<td>Foxtail Millet (Kakum)</td>
+<td>1Kg</td>
+<td><del><p>1300</p></del></td>
+<td><input type=text name=np3 value=1100></td>
+<td><select name=ra3 style="width: 100px; height: 40px;">
+<option value=0>0kg
+<option value=1>1kg
+<option value=2>2kg
+<option value=3>3kg</select>
+</td>
+<td><input type=text id="amt3"></td>
+</tr>
+
+<tr>
+<td><img src="4.jpg" width="200" height="200"></td>
+<td>Barnyard Millet (Sanwa)</td>
+<td>1Kg</td>
+<td><del><p>900</p></del></td>
+<td><input type=text name=np4 value=700></td>
+<td><select name=ra4 style="width: 100px; height: 40px;">
+<option value=0>0kg
+<option value=1>1kg
+<option value=2>2kg
+<option value=3>3kg</select>
+</td>
+<td><input type=text id="amt4"></td>
+</tr>
+
+<tr>
+<td><img src="5.jpg" width="200" height="200"></td>
+<td>Little Millet (Kutki)</td>
+<td>1Kg</td>
+<td><del><p>1500</p></del></td>
+<td><input type=text name=np5 value=1300></td>
+<td><select name=ra5 style="width: 100px; height: 40px;">
+<option value=0>0kg
+<option value=1>1kg
+<option value=2>2kg
+<option value=3>3kg</select>
+</td>
+<td><input type=text id="amt5"></td>
+</tr>
+
+<tr>
+<td><img src="6.jpg" width="200" height="200"></td>
+<td>Kodo Millet (Kodra)</td>
+<td>1Kg</td>
+<td><del><p>1300</p></del></td>
+<td><input type=text name=np6 value=1000></td>
+<td><select name=ra6 style="width: 100px; height: 40px;">
+<option value=0>0kg
+<option value=1>1kg
+<option value=2>2kg
+<option value=3>3kg</select>
+</td>
+<td><input type=text id="amt6"></td>
+</tr>
+
+<tr>
+<td><img src="7.jpg" width="200" height="200"></td>
+<td>Proso Millet (Chena)</td>
+<td>1Kg</td>
+<td><del><p>1600</p></del></td>
+<td><input type=text name=np7 value=1400></td>
+<td><select name=ra7 style="width: 100px; height: 40px;">
+<option value=0>0kg
+<option value=1>1kg
+<option value=2>2kg
+<option value=3>3kg</select>
+</td>
+<td><input type=text id="amt7"></td>
+</tr>
+</table>
+
+    
+    <p>Grand Total: <input type="text" name="totalAmt" readonly></p>
+
+    <input type="button" value="Calculate" onclick="calculateAmounts()" style="width: 100px; height: 40px;">
+
+    <a href="customer1_form.html"><input type="button" value="Go To Bill" style="width: 100px; height: 40px;"></a>
+</form>
+</body>
+</html>
